@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<link rel="icon" type="image" href="https://img.icons8.com/?size=512&id=11648&format=png" />
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+ <script type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/clappr@latest/dist/clappr.min.js">
+  </script>
+  </head>
+
+  <body style="margin:0;background:black">
+
+<div  id="g" style="width:100%;height:100vh"></div>
+
+<script>
+window.onload = function() {
+    c();};
+function c() {
+const videoURL=new URLSearchParams(location.search).get('url');if(!videoURL)return;
+var player = new Clappr.Player({
+  parentId: "#g",
+  source: videoURL,
+  height: 150,
+  width: 300,
+  exitFullscreenOnEnd: false,
+  playback: {
+    playInline: true,
+    recycleVideo: true,
+  },
+  events: {
+    onEnded: function () {
+      var setSource = function (newSrc) {
+        this.core.options.source = newSrc;
+        var container = this.core.getCurrentContainer();
+        var playback = this.core.getCurrentPlayback();
+        if (container) {
+          container.options.source = newSrc;
+        }
+        if (playback) {
+          playback.options.source = newSrc;
+          playback._setupSrc && playback._setupSrc(newSrc);
+        }
+      }.bind(this);
+
+      
+      setSource('https://static.playmedia-cdn.net/resources/sample/h264_sintel_trailer-1080p.mp4');
+      this.play();
+    }
+  }
+});
+};
+</script>
+</body>
+</html>
