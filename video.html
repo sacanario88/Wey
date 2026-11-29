@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+
+<link rel="icon" type="image" href="https://img.icons8.com/?size=512&id=11648&format=png" />
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <script src="http://rutv.pw/playerjs.11.11.5.js" async=""></script>
+  </head>
+
+  <body style="margin:0;background:green">
+
+<div  id="g" style="width:100%;height:100vh"></div>
+
+<script>
+window.onload = function() {
+    c();};
+function c() {
+javascript:(function(){function cargarMiScript(){
+const videoURL=new URLSearchParams(location.search).get('url');if(!videoURL)return;
+ new Playerjs({id:"g", file:videoURL,autoplay:1});
+ 
+}cargarMiScript();})();    
+
+
+} 
+</script>
+</body>
+</html>
